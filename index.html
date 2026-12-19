@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP THEORY — Craft Beverages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Mouse Spotlight -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">✦</span> SIP THEORY
+    </div>
+    <nav class="nav-links">
+      <a href="#hero">Flavours</a>
+      <a href="#menu">The Menu</a>
+      <a href="#craft">Our Craft</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="vibe-btn" id="openVibeBtn">✨ Vibe Match</button>
+      <button class="cart-btn" id="openCartBtn">
+        Bag (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Interactive Showcase Section -->
+  <main id="hero" class="hero-section">
+    <!-- Giant Watermark Text -->
+    <div class="bg-watermark" id="bgWatermark">MATCHA</div>
+
+    <!-- Full-Screen Parallax Floating Ingredients Layer (6 Large Custom SVG Items per Flavour) -->
+    <div class="parallax-stage" id="parallaxStage">
+      <div class="p-item p-1" data-speed="0.04" id="float1"></div>
+      <div class="p-item p-2" data-speed="-0.06" id="float2"></div>
+      <div class="p-item p-3" data-speed="0.08" id="float3"></div>
+      <div class="p-item p-4" data-speed="-0.05" id="float4"></div>
+      <div class="p-item p-5" data-speed="0.07" id="float5"></div>
+      <div class="p-item p-6" data-speed="-0.03" id="float6"></div>
+    </div>
+
+    <div class="hero-container">
+      <!-- Left Info Column -->
+      <div class="hero-left">
+        <div class="drink-meta">
+          <span class="drink-index" id="drinkIndex">01</span>
+          <span class="meta-line"></span>
+          <span class="drink-category" id="drinkCategory">ICED MATCHA LATTE</span>
+        </div>
+        <h1 class="drink-title" id="drinkTitle">Matcha<br>Ritual</h1>
+        <p class="drink-tagline" id="drinkTagline">FIND YOUR GREEN MOMENT.</p>
+        <p class="drink-desc" id="drinkDesc">
+          Earthy ceremonial-grade Uji matcha whisked to perfection and layered over creamy oat milk and crystal ice.
+        </p>
+
+        <div class="ingredient-tags" id="ingredientTags">
+          <span>UJI MATCHA</span>
+          <span>OAT MILK</span>
+          <span>ORGANIC AGAVE</span>
+        </div>
+
+        <div class="price-box">
+          <span class="price-label">FROM</span>
+          <span class="drink-price" id="drinkPrice">$6.25</span>
+        </div>
+      </div>
+
+      <!-- Center 3D Tilt Drink Cup Visual -->
+      <div class="hero-center" id="swipeArea">
+        <div class="splash-aura" id="splashAura"></div>
+        <div class="tilt-wrapper" id="tiltWrapper">
+          <img 
+            src="images/matcha.png" 
+            alt="Signature Drink" 
+            class="drink-image" 
+            id="drinkImage"
+          />
+        </div>
+      </div>
+
+      <!-- Right Glassmorphism Customization Card -->
+      <div class="hero-right">
+        <div class="custom-card">
+          <div class="card-top-row">
+            <h3>MAKE IT YOURS</h3>
+            <span class="badge-fresh">FRESH</span>
+          </div>
+
+          <div class="option-group">
+            <label>SIZE</label>
+            <div class="pill-group" data-option="size">
+              <button class="pill active" data-val="Regular" data-extra="0">Regular</button>
+              <button class="pill" data-val="Large" data-extra="1.00">Large (+$1)</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>ICE LEVEL</label>
+            <div class="pill-group" data-option="ice">
+              <button class="pill" data-val="Less Ice">Less</button>
+              <button class="pill active" data-val="Regular Ice">Regular</button>
+              <button class="pill" data-val="Extra Ice">Extra</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>SWEETNESS</label>
+            <div class="pill-group" data-option="sweet">
+              <button class="pill" data-val="50%">50%</button>
+              <button class="pill active" data-val="100%">100%</button>
+              <button class="pill" data-val="120%">120%</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>ADD TOPPING (+$0.75)</label>
+            <div class="addon-group" id="addonGroup">
+              <button class="addon-pill" data-addon="Boba Pearls">+ Boba</button>
+              <button class="addon-pill" data-addon="Cheese Foam">+ Cream</button>
+              <button class="addon-pill" data-addon="Extra Shot">+ Shot</button>
+            </div>
+          </div>
+
+          <button class="add-to-bag-btn" id="addToBagBtn">
+            ADD TO BAG — <span id="btnPrice">$6.25</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Miniature Drink Image Dock -->
+    <div class="bottom-controls">
+      <button class="arrow-btn" id="prevBtn" aria-label="Previous Flavour">←</button>
+      <div class="flavour-dock" id="flavourDock">
+        <!-- Miniature drink images injected dynamically by JS -->
+      </div>
+      <button class="arrow-btn" id="nextBtn" aria-label="Next Flavour">→</button>
+    </div>
+    <p class="swipe-hint">
+      <span id="dockCounter">01 / 05</span> — Drag cup, use ← → keys, or tap a drink below
+    </p>
+  </main>
+
+  <!-- THE MENU Section -->
+  <section id="menu" class="menu-section">
+    <div class="menu-header">
+      <h2 class="mega-heading">THE<br>MENU</h2>
+      <p>Handcrafted daily with real fruit purees, single-origin espresso, and ceremonial botanicals.</p>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- Our Craft Section -->
+  <section id="craft" class="craft-section">
+    <div class="craft-item">
+      <span class="craft-num">01</span>
+      <h4>CEREMONIAL GRADE</h4>
+      <p>First-harvest shade-grown leaves stone-milled in Uji, Kyoto.</p>
+    </div>
+    <div class="craft-item">
+      <span class="craft-num">02</span>
+      <h4>ZERO ARTIFICIAL SYRUPS</h4>
+      <p>Real Alphonso mango, wild blueberries, and house-torched caramel.</p>
+    </div>
+    <div class="craft-item">
+      <span class="craft-num">03</span>
+      <h4>18-HOUR COLD STEEP</h4>
+      <p>Slow-extracted single-origin beans for low acidity and velvet body.</p>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="reviews-header">
+      <h2>Loved by Sippers</h2>
+      <p>Real feedback from people who make SIP THEORY part of their daily routine.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+          Honestly the best iced matcha I've had in a while. Tried the Matcha Ritual with 50% sweetness and oat milk—not bitter at all, just super smooth and fresh.
+        </p>
+        <div class="reviewer-info">
+          <h4>Nusrat Jahan</h4>
+          <span>Verified Buyer • Matcha Ritual</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+          Caramel Cloud is my weekend go-to now. The sea salt foam hits different, and adding extra espresso gave it the exact kick I needed for late-night study.
+        </p>
+        <div class="reviewer-info">
+          <h4>Rafiqul Islam</h4>
+          <span>Regular Customer • Caramel Cloud</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">
+          Tropical Escape tastes like actual mango, not that fake sugary syrup. Super refreshing in the afternoon—definitely coming back with my friends for Berry Dream next!
+        </p>
+        <div class="reviewer-info">
+          <h4>Tasnim Rahman</h4>
+          <span>First-time Sipper • Tropical Escape</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Scrolling Marquee Banner -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>MATCHA RITUAL</span> ✦
+      <span>CARAMEL CLOUD</span> ✦
+      <span>TROPICAL ESCAPE</span> ✦
+      <span>BERRY DREAM</span> ✦
+      <span>MIDNIGHT MOCHA</span> ✦
+      <span>MATCHA RITUAL</span> ✦
+      <span>CARAMEL CLOUD</span> ✦
+      <span>TROPICAL ESCAPE</span> ✦
+      <span>BERRY DREAM</span> ✦
+      <span>MIDNIGHT MOCHA</span> ✦
+    </div>
+  </div>
+
+  <!-- Mood / Vibe Matcher Modal -->
+  <div class="modal-backdrop" id="vibeModal">
+    <div class="vibe-modal-card">
+      <div class="vibe-header">
+        <h3>WHAT'S YOUR VIBE TODAY?</h3>
+        <button id="closeVibeBtn">✕</button>
+      </div>
+      <p class="vibe-sub">Tap a mood and we'll pick your ideal drink instantly.</p>
+      <div class="vibe-options">
+        <button class="vibe-choice" data-target="0">
+          <span class="vibe-emoji">🍃</span>
+          <div>
+            <strong>Calm & Focused</strong>
+            <small>Steady zen energy without the jitters</small>
+          </div>
+        </button>
+        <button class="vibe-choice" data-target="1">
+          <span class="vibe-emoji">🍯</span>
+          <div>
+            <strong>Sweet & Comforting</strong>
+            <small>Rich, creamy, and indulgent</small>
+          </div>
+        </button>
+        <button class="vibe-choice" data-target="2">
+          <span class="vibe-emoji">🥭</span>
+          <div>
+            <strong>Fruity & Refreshing</strong>
+            <small>Zero caffeine, pure tropical sunshine</small>
+          </div>
+        </button>
+        <button class="vibe-choice" data-target="3">
+          <span class="vibe-emoji">🫐</span>
+          <div>
+            <strong>Aesthetic & Dreamy</strong>
+            <small>Floral lavender meets sweet berry cream</small>
+          </div>
+        </button>
+        <button class="vibe-choice" data-target="4">
+          <span class="vibe-emoji">🍫</span>
+          <div>
+            <strong>Late Night Grind</strong>
+            <small>Maximum bold cold brew & dark cacao</small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>YOUR BAG</h3>
+      <button id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Your bag is currently empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">CHECKOUT NOW</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg">Added to bag!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
